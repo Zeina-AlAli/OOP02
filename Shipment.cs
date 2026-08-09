@@ -14,9 +14,9 @@ namespace Assignment07
 			get 
 			{ return trackingCode; }
 
-			private set  
+		    set  
 			{ 
-				if (string.IsNullOrEmpty(trackingCode))
+				if (string.IsNullOrEmpty(value))
 				{ return; }
 
 				else
@@ -33,7 +33,7 @@ namespace Assignment07
 
             set
             {
-                if (string.IsNullOrEmpty(description))
+                if (string.IsNullOrEmpty(value))
                  return; 
 
                 description = value; 
@@ -107,14 +107,16 @@ namespace Assignment07
 		}
 		public void PrintShipment()
 		{
-			Console.WriteLine("----All Shipment data----");
+			
 			Console.WriteLine("TrackingCode: " + TrackingCode);
 			Console.WriteLine("Description: " + Description);
 		    Console.WriteLine("Weight: "+ Weight);
 			Console.WriteLine("DeliveryFee: " + DeliveryFee);
-			Console.WriteLine("destination: " + Description);
-			Console.WriteLine("Estimated cost: " + EstimatedCost);
-		}
+			Console.WriteLine("destination: " + Destination);
+			Console.WriteLine("Estimated cost: \n" + EstimatedCost);
+			Console.WriteLine("\n--------------------------------------------------\n");
+        }
+		
 
 		public void ReadShipmentFromUser()
 		{

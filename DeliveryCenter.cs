@@ -40,12 +40,14 @@ namespace Assignment07
             {
              if(shipments != null && trackingCode != null)
                 {
-                  foreach(Shipment shipment in shipments)
+                    foreach (Shipment shipment in shipments)
                     {
-                        if(shipment.TrackingCode == trackingCode)
-                        {
-                            return shipment;
-                        }
+                        if (shipment is not null)
+                            if (shipment.TrackingCode == trackingCode)
+                            {
+                                return shipment;
+                               
+                            }
                     }
                 }
                 return null;
@@ -69,20 +71,31 @@ namespace Assignment07
         {
             for (int i = 0; i< shipments.Length; i++)
             {
-                if (shipments[i].TrackingCode == trackingCode)
-                {
-                    shipments[i] = null; return true;
-                }
+               if(shipments[i] is not null)
+
+                    if (shipments[i].TrackingCode == trackingCode)
+                    {
+                       shipments[i] = null; return true;
+                    }
             }
             return false;
         }
 
         public void PrintAllShipments()
         {
-            foreach( Shipment shipment in shipments)
+            
+            for (int i =0; i< shipments.Length; i++)
             {
-                Console.WriteLine(shipment);
+                if(shipments[i] != null)
+                {
+                  shipments[i].PrintShipment();
+                }
             }
+            //foreach( Shipment shipment in shipments)
+            //{
+            //    Console.WriteLine(shipment);
+                
+            //}
 
 
         }
