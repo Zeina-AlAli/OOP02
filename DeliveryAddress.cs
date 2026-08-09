@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Assignment07
 {
-    internal class DeliveryAddress
+    internal struct DeliveryAddress
     {
         // Properties
         public string City { get; set; }
